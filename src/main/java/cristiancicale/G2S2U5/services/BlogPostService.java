@@ -34,4 +34,30 @@ public class BlogPostService {
         log.info("Il blogPost " + newBlogPost.getId() + " è stato creato correttamente!");
         return newBlogPost;
     }
+
+    public BlogPost findByIdAndUpdate(long blogPostId, NewBlogPostPayload body) {
+        BlogPost found = null;
+
+        for (BlogPost blogPost : blogPostDB) {
+            if (blogPost.getId() == blogPostId) {
+                found = blogPost;
+                found.setCategoria(body.getCategoria());
+                found.setTitolo(body.getTitolo());
+                found.setContenuto(body.getContenuto());
+                found.setTempoDiLettura(body.getTempoDiLettura());
+            }
+        }
+        if (found == null) throw new NotFoundException(blogPostId);
+        return found;
+    }
+
+    public void findByIdAndDelete(long blogPostId) {
+        BlogPost found = null;
+
+        for (BlogPost blogPost : blogPostDB) {
+            if (blogPost.getId() == blogPostId) found = blogPost;
+        }
+        if (found == null) throw new NotFoundException(blogPostId);
+        this.blogPostDB.remove(found);
+    }
 }
