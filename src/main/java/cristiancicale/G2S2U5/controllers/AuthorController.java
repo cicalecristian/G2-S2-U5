@@ -34,8 +34,8 @@ public class AuthorController {
     }
 
     @PutMapping("/{authorId}")
-    public Author getAuthorByIdAndUpdate(@PathVariable long authorID, @RequestBody NewAuthorPayload body) {
-        return this.authorService.findByIdAndUpdate(authorID, body);
+    public Author getAuthorByIdAndUpdate(@PathVariable long authorId, @RequestBody NewAuthorPayload body) {
+        return this.authorService.findByIdAndUpdate(authorId, body);
     }
 
     @DeleteMapping("/{authorId}")
